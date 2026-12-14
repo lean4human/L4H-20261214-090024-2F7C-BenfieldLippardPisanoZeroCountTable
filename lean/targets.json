@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4583528b7536c1bc66439efdf1502812cc0d6ddf3aa6eb308cbdf81db2115aa1",
-      "source": {
-        "revision": "22622915accc0b141878c3fbd8a21c65cd2a6274",
-        "path": "README.md",
-        "sha256": "f79bcf5bbda5c7dbf8af0cf62b0d38fcc45507091dac7d992d5e8390a93e359b",
-        "authors": [
-          "Brennan Benfield",
-          "Oliver Lippard"
-        ],
-        "locator": "Section Five, printed pages fourteen and fifteen, Conjecture Five dot Two and Table Eight.",
-        "prior_credit": "Brennan Benfield and Oliver Lippard proposed Table Eight. Marc Renault proved the period and rank laws for least common multiples of moduli coprime to the second recurrence coefficient. Those laws give an exact criterion for the mixed cells."
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $a$ and define the $(a,-1)$-Fibonacci sequence by\n$$U_0=0,\\qquad U_1=1,\\qquad U_{j+2}=aU_{j+1}-U_j\\quad(j\\ge 0).$$\nFor each integer modulus $d>1$, the Pisano period $\\pi_a(d)$ is the least positive index at which the pair of consecutive residues returns to $(0,1)$ modulo $d$. Define the zero count\n$$\\omega_a(d)=\\#\\{\\,j:0\\le j<\\pi_a(d),\\ d\\mid U_j\\,\\}.$$\nFor integer moduli $m,n>1$, set $\\ell=\\operatorname{lcm}(m,n)$. Benfield and Lippard conjecture the following four cases for $\\omega_a(\\ell)$.\n$$\n\\begin{array}{c|cc}\n & \\omega_a(m)=1 & \\omega_a(m)=2\\\\\n\\hline\n\\omega_a(n)=1 & 1 & 2\\\\\n\\omega_a(n)=2 & 2 & 2\n\\end{array}\n$$",
@@ -36,7 +23,44 @@
           "title": "Benfield–Lippard 关于 Pisano 周期零项计数表的猜想 5.2",
           "value": "该表询问两个模数的局部零项计数能否决定最小公倍数处的计数。混合格检验首个正指标零项的位置是否提供了额外信息。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The target includes modulus 2, both parities, equal moduli and every degenerate parameter −2,−1,0,1,2. The initial zero contributes once and the next return is excluded. The nearby assertion in the source about a=−2 is erroneous. Its terms are Uⱼ=(−1)^(j−1)j for j≥1, giving count 1 for even d and 2 for odd d. The freeze correctly defines the recurrence directly.",
+        "correspondence": {
+          "conclusion": "For rows 1,2 of ωₐ(n) and columns 1,2 of ωₐ(m), Table 8 reads [[1,2],[2,2]]. The target conjoins exactly the four corresponding implications.",
+          "correspondence": "The Lean freeze expresses the positive four-cell claim of the original conjecture under the unrestricted reading adopted in the README. The written counterexample refutes that same claim.",
+          "definitions": "The integer recurrence has initial pair (0,1) and second coefficient −1. The period is the first positive state return, and the count is over one half-open period. All three LaTeX display blocks match in English and Chinese, including array axes and row separators. Inline delimiters are balanced. The English prose repeats the modulus d in the return definition, while Chinese scopes the residue pair by the opening modulus phrase. The English statement, assumptions, title and source occur verbatim in the frozen README.",
+          "hypotheses": "One a∈ℤ, m,n>1, and a least positive return at each of the three moduli. The frozen target reads the printed Table 8 without inheriting the predecessor's parity condition.",
+          "reviewer": "site-review-sIemY14Q1ySde-cGzsHVR2lDsxq99ZRbNQh3zZBHsFo",
+          "scope": "Every integer a and every pair of moduli >1 is included for b=−1. Imposing the earlier guard a odd or both moduli odd yields a different universal claim, for which the table holds.",
+          "source_statement": "Brennan Benfield and Oliver Lippard, Connecting Zeros in Pisano Periods to Prime Factors of K-Fibonacci Numbers, arXiv:2407.20048v2 (30 January 2025), §5, Conjecture 5.2 on printed page 14 and Table 8 on page 15. The original-conjecture registration matches its role in the source."
+        },
+        "dependencies": "The Lean statement uses Mathlib for ZMod, Finset.range and Nat.lcm. The mathematical derivation uses finite matrix orders and reduction modulo lcm. The fixed paper attributes the general period and rank laws to Marc Renault, Mathematics Magazine 86(5), 372–380 (2013), DOI 10.4169/math.mag.86.5.372, Theorem 1. The supplied Lean result question432_exact concerns Question 4.32 with b=+1, even K, a parity premise on the moduli and a mixed 1-versus-2-or-4 case.",
+        "domains": "The parameter and sequence values are integers, indices and moduli are naturals, and residues are in ZMod. The moduli may overlap. There is no primality or coprimality requirement between m and n.",
+        "evidence": {
+          "audit_sha256": "82dab77ac4179a890d1838a51ee51e3f8137f763c75c94115fd8f158ea5c1e3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7607fec0ada7a77677c1a6b7a8a7f0687d33fbd961afba8ffc4316e8cc374167"
+        },
+        "nonvacuity": "The determinant-one update guarantees a unique least positive return at each modulus. Every table antecedent has witnesses in the clause audit.",
+        "preparer": "site-publication-22622915accc0b141878c3fbd8a21c65cd2a6274",
+        "reviewer": "site-review-sIemY14Q1ySde-cGzsHVR2lDsxq99ZRbNQh3zZBHsFo",
+        "source_sha256": "f79bcf5bbda5c7dbf8af0cf62b0d38fcc45507091dac7d992d5e8390a93e359b",
+        "target_digest": "4583528b7536c1bc66439efdf1502812cc0d6ddf3aa6eb308cbdf81db2115aa1"
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "Section Five, printed pages fourteen and fifteen, Conjecture Five dot Two and Table Eight.",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard proposed Table Eight. Marc Renault proved the period and rank laws for least common multiples of moduli coprime to the second recurrence coefficient. Those laws give an exact criterion for the mixed cells.",
+        "revision": "22622915accc0b141878c3fbd8a21c65cd2a6274",
+        "sha256": "f79bcf5bbda5c7dbf8af0cf62b0d38fcc45507091dac7d992d5e8390a93e359b"
+      },
+      "state": "ready",
+      "target_digest": "4583528b7536c1bc66439efdf1502812cc0d6ddf3aa6eb308cbdf81db2115aa1"
     }
   }
 }

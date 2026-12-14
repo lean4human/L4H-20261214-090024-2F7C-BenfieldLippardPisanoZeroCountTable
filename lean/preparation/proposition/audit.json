@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All signed values a are admitted, including −2, −1, 0, 1 and 2. The first recursive case is j=0.",
+      "clause": "signed-recurrence",
+      "conclusion": "The three equations in both display formulas are the Lean defining equations.",
+      "definitions": "The two base equations set U₀=0 and U₁=1. The successor-by-two case is Uⱼ₊₂=aUⱼ₊₁−Uⱼ over ℤ.",
+      "dependencies": "The general recurrence appears in §5, printed page 14. Theorem 4.27 and question432_exact use the second coefficient +1.",
+      "hypotheses": "The second coefficient is fixed at −1 and the initial pair is fixed.",
+      "nonvacuity": "The recurrence defines every term. For a=4, it gives U₂=4 and U₃=15.",
+      "quantifiers": "Every integer a and every natural recurrence index j starting at zero.",
+      "scope_and_credit": "Benfield and Lippard propose the table for the (a,−1) specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The return at zero is excluded. Modulus 2 is included. Each of the three moduli has its own period.",
+      "clause": "least-positive-state-return",
+      "conclusion": "By deterministic iteration, the least positive return is the shortest period of the sequence from index zero.",
+      "definitions": "Returns checks Uₚ and Uₚ₊₁ in ZMod d against 0 and 1. LeastPeriod requires positivity, a return and minimality.",
+      "dependencies": "The paper defines the shortest period on page 1. For b=−1 the state return follows from the recurrence in §5.",
+      "hypotheses": "The sequence determines the state map (x,y)↦(y,ay−x). Both translations specify the modulus. Chinese supplies it in the opening d>1 phrase and leaves it implicit in the residue pair.",
+      "nonvacuity": "The inverse (u,v)↦(au−v,u) makes the transition a finite permutation, giving a unique least positive return for every d>1.",
+      "quantifiers": "For each relevant d>1, compare the candidate period with every positive return index.",
+      "scope_and_credit": "The fixed unit coefficient ensures a cycle from the initial state. The eventual-period convention on page 15 is relevant to other coefficient families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial zero counts once. The return at j=π is outside the block. Negative terms use the same divisibility test.",
+      "clause": "half-open-zero-count",
+      "conclusion": "The output is the number of zero residues in a complete initial cycle.",
+      "definitions": "Finset.range period is [0,π). Testing the cast of Uⱼ in ZMod d against zero tests divisibility of the integer term by d.",
+      "dependencies": "The paper defines ω as the number of zeros in one period. Theorem 5.1 on page 14 bounds it for b=−1.",
+      "hypotheses": "The period used by the target is the least positive return. Both translations have the same cardinality formula.",
+      "nonvacuity": "The initial zero ensures a positive count. The determinant-one recurrence gives counts in {1,2}, so the table covers every possible input pair.",
+      "quantifiers": "For each d and period π, count all natural indices j<π whose residue is zero.",
+      "scope_and_credit": "ω is the source's order. The first positive zero index α is auxiliary to the classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive integer moduli above one correspond exactly to the Lean naturals above one. Shared factors, divisibility and m=n are admitted.",
+      "clause": "moduli-and-lcm",
+      "conclusion": "The lcm modulus in both translations and Table 8 is the same as the output modulus in Lean.",
+      "definitions": "Nat.lcm m n is the least common multiple. orderM, orderN and orderLcm compute the three residue counts.",
+      "dependencies": "The original Table 8 is captioned as a table for the order at lcm(m,n). The m,n>1 domain follows the predecessor and the paper's convention for nontrivial moduli.",
+      "hypotheses": "m,n>1 make the lcm greater than one. Each count uses the period for its own modulus.",
+      "nonvacuity": "For every admitted a,m,n the three premises are met by the unique least returns. For a=−1 and m,n=2,4 these periods are all 3.",
+      "quantifiers": "All integer a and all natural m,n>1. The three candidate period variables are bound universally with their respective least-return premises.",
+      "scope_and_credit": "The paper credits Renault after Theorem 4.19 for the general rank and period lcm laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Admits even a together with an even modulus. Inheriting the earlier parity condition would exclude that range and would give a true restricted table.",
+      "clause": "fixed-parameter-and-parity",
+      "conclusion": "The README and both translations match the unrestricted interpretation used in Lean.",
+      "definitions": "The common parameter is passed to every return and count call. With the fixed recurrence and initial pair the residue transition is invertible and its cycle starts at zero.",
+      "dependencies": "Conjecture 5.2 and Table 8 are on printed pages 14–15. Theorem 4.27 and Table 5 are on printed pages 10–11.",
+      "hypotheses": "Theorem 4.27 assumes odd K or two odd moduli. Conjecture 5.2 invokes its table, fixes b=−1 and leaves parity unstated.",
+      "nonvacuity": "a=4, m=2,n=3 realizes the unrestricted range and a mixed input pair.",
+      "quantifiers": "One common integer a is used at all three moduli. There is no parity premise in the target.",
+      "scope_and_credit": "The unrestricted reading is the one taken by the historical-conjecture freeze. The original cross-reference also permits a guarded reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Valid for overlapping moduli and at m=n.",
+      "clause": "table-row1-column1",
+      "conclusion": "Table 8 and both translations place 1 at row 1, column 1. Target.lean line 29 asserts that exact value.",
+      "definitions": "The row variable is ωₐ(n), the column variable is ωₐ(m) and the output is ωₐ(lcm(m,n)).",
+      "dependencies": "With α the first positive zero index, applying the lcm laws for α and π to π=αω gives ω(ℓ)=lcm(α(m)ω(m),α(n)ω(n))/lcm(α(m),α(n)). With both local counts equal to 1 the quotient is 1.",
+      "hypotheses": "The row premise is orderN=1. The column premise is orderM=1. Lean joins them in the antecedent.",
+      "nonvacuity": "For a=−1, m=2,n=4 the counts in order m,n,lcm are (1,1,1).",
+      "quantifiers": "For every admissible a,m,n and each of their true least periods.",
+      "scope_and_credit": "The printed cell is part of Benfield and Lippard's original conjecture. The candidate's written resolution uses the general identities credited to Renault.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The actual count is 1 if v₂(α(n))>v₂(α(m)) and is 2 otherwise, including a tie.",
+      "clause": "table-row1-column2",
+      "conclusion": "Table 8 and both translations place 2 at row 1, column 2. Target.lean line 31 asserts that exact value.",
+      "definitions": "The row variable is ωₐ(n), the column variable is ωₐ(m) and the output is ωₐ(lcm(m,n)).",
+      "dependencies": "With α the first positive zero index, applying the lcm laws for α and π to π=αω gives ω(ℓ)=lcm(α(m)ω(m),α(n)ω(n))/lcm(α(m),α(n)). The numerator is lcm(2α(m),α(n)). The odd-prime valuations cancel.",
+      "hypotheses": "The row premise is orderN=1. The column premise is orderM=2. Lean joins them in the antecedent.",
+      "nonvacuity": "For a=4, m=3,n=2 the counts are (2,1,1), refuting the printed cell. At m=7,n=2 the counts are (2,1,2).",
+      "quantifiers": "For every admissible a,m,n and each of their true least periods.",
+      "scope_and_credit": "The printed cell is part of Benfield and Lippard's original conjecture. The candidate's written resolution uses the general identities credited to Renault.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The actual count is 1 if v₂(α(m))>v₂(α(n)) and is 2 otherwise, including a tie.",
+      "clause": "table-row2-column1",
+      "conclusion": "Table 8 and both translations place 2 at row 2, column 1. Target.lean line 30 asserts that exact value.",
+      "definitions": "The row variable is ωₐ(n), the column variable is ωₐ(m) and the output is ωₐ(lcm(m,n)).",
+      "dependencies": "With α the first positive zero index, applying the lcm laws for α and π to π=αω gives ω(ℓ)=lcm(α(m)ω(m),α(n)ω(n))/lcm(α(m),α(n)). The numerator is lcm(α(m),2α(n)). The odd-prime valuations cancel.",
+      "hypotheses": "The row premise is orderN=2. The column premise is orderM=1. Lean joins them in the antecedent.",
+      "nonvacuity": "For a=4, m=2,n=3 the counts are (1,2,1), refuting the printed cell. At m=2,n=7 the counts are (1,2,2).",
+      "quantifiers": "For every admissible a,m,n and each of their true least periods.",
+      "scope_and_credit": "The printed cell is part of Benfield and Lippard's original conjecture. The candidate's written resolution uses the general identities credited to Renault.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Valid with shared factors, including divisibility of one modulus by the other.",
+      "clause": "table-row2-column2",
+      "conclusion": "Table 8 and both translations place 2 at row 2, column 2. Target.lean line 32 asserts that exact value.",
+      "definitions": "The row variable is ωₐ(n), the column variable is ωₐ(m) and the output is ωₐ(lcm(m,n)).",
+      "dependencies": "With α the first positive zero index, applying the lcm laws for α and π to π=αω gives ω(ℓ)=lcm(α(m)ω(m),α(n)ω(n))/lcm(α(m),α(n)). With both local counts equal to 2 the numerator is twice the denominator.",
+      "hypotheses": "The row premise is orderN=2. The column premise is orderM=2. Lean joins them in the antecedent.",
+      "nonvacuity": "For a=0, m=3,n=9 the counts are (2,2,2).",
+      "quantifiers": "For every admissible a,m,n and each of their true least periods.",
+      "scope_and_credit": "The printed cell is part of Benfield and Lippard's original conjecture. The candidate's written resolution uses the general identities credited to Renault.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7607fec0ada7a77677c1a6b7a8a7f0687d33fbd961afba8ffc4316e8cc374167",
+  "repository": "lean4human/L4H-20261214-090024-2F7C-BenfieldLippardPisanoZeroCountTable",
+  "reviewer_operation": "site-review-sIemY14Q1ySde-cGzsHVR2lDsxq99ZRbNQh3zZBHsFo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF pp. 14–15 and text give the recurrence setup, conjecture label and all values in Table 8. Theorem 4.27 and Table 5 on pp. 10–11 document the b=+1 predecessor and why inheriting its parity would change the scope. At a=4 and m,n=2,3, direct first-return iteration gives the blocks (0,1), (0,1,1,0,2,2), (0,1,4,3,2,5) modulo 2,3,6, giving counts (1,2,1). Swapping m,n refutes the other mixed cell. For completeness, take A=((a,−1),(1,0)). Aʲ is scalar modulo d exactly when Uⱼ vanishes, and is the identity exactly at state returns. The first positive scalar power has determinant 1, so its scalar squares to 1. Scalar and identity exponent sets therefore give π=αω with ω in {1,2}. Testing each modulo lcm is equivalent to testing at both moduli, which gives the two lcm laws. Their quotient yields the equal-count cells and the exact mixed-cell valuation comparison, validating the candidate's complete written answer against the frozen target. The fixed paper confirms the Renault attribution after Theorem 4.19. The exact Renault print locator is supported by the prior candidate record. The supplied evidence establishes a mathematical refutation and leaves a complete matching Lean proof and any separately published full settlement unverified. The registered open-question category is read as conjectural source form. This is a static review of the Lean and mathematical marking.",
+  "source_digest": "f79bcf5bbda5c7dbf8af0cf62b0d38fcc45507091dac7d992d5e8390a93e359b",
+  "target_id": "proposition"
+}
